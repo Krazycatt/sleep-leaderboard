@@ -1,0 +1,95 @@
+.sleep-entry {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+  margin-top: 30px;
+}
+
+.sleep-entry form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.time-input {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.time-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.time-group input {
+  width: 80px;
+  padding: 10px;
+  border: 2px solid #e0e0e0;
+  border-radius: 6px;
+  font-size: 16px;
+  text-align: center;
+}
+
+.time-group input:focus {
+  outline: none;
+  border-color: #667eea;
+}
+
+.unit {
+  font-size: 14px;
+  color: #666;
+  white-space: nowrap;
+}
+
+.separator {
+  color: #999;
+  font-weight: 500;
+}
+
+.time-display {
+  padding: 15px;
+  background: #f0f0f0;
+  border-radius: 6px;
+  text-align: center;
+  font-weight: 600;
+  color: #667eea;
+  font-size: 18px;
+}
+
+.sleep-tips {
+  padding: 20px;
+  background: #f9f9f9;
+  border-radius: 8px;
+  border-left: 4px solid #667eea;
+}
+
+.sleep-tips h3 {
+  color: #333;
+  margin-bottom: 15px;
+  font-size: 18px;
+}
+
+.sleep-tips ul {
+  list-style: none;
+  padding: 0;
+}
+
+.sleep-tips li {
+  padding: 8px 0;
+  color: #666;
+  border-bottom: 1px solid #e0e0e0;
+  font-size: 14px;
+}
+
+.sleep-tips li:last-child {
+  border-bottom: none;
+}
+
+@media (max-width: 900px) {
+  .sleep-entry {
+    grid-template-columns: 1fr;
+  }
+}

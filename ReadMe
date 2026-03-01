@@ -1,1 +1,217 @@
-Nothing here yet
+# Sleep Leaderboard 😴
+
+A fun, web-based sleep tracking leaderboard for school classes. Students log their daily sleep hours and compete on a weekly leaderboard to encourage healthy sleep habits!
+
+## Features
+
+✨ **Student Features:**
+- Join class with a simple PIN
+- Log daily sleep hours with hours and minutes input
+- View weekly leaderboard rankings
+- Track personal weekly stats (total hours, average, best/worst night)
+- Responsive web design
+
+📊 **Teacher Features:**
+- Create classes and get unique class PINs
+- View student leaderboards
+- Monitor student participation
+- See class statistics
+
+## Tech Stack
+
+**Frontend:**
+- React 18
+- CSS3 with responsive design
+- Axios for HTTP requests
+
+**Backend:**
+- Node.js + Express.js
+- SQLite database (lightweight, no setup required)
+- RESTful API
+
+## Quick Start
+
+### Prerequisites
+- Node.js 14+ and npm
+
+### Installation
+
+1. **Clone the repository:**
+   ```bash
+   git clone <repo-url>
+   cd sleep-leaderboard
+   ```
+
+2. **Install Backend Dependencies:**
+   ```bash
+   cd backend
+   npm install
+   ```
+
+3. **Install Frontend Dependencies:**
+   ```bash
+   cd frontend
+   npm install
+   ```
+
+### Running Locally
+
+**Terminal 1 - Backend:**
+```bash
+cd backend
+npm run dev
+# Server will start on http://localhost:5000
+```
+
+**Terminal 2 - Frontend:**
+```bash
+cd frontend
+npm start
+# App will open on http://localhost:3000
+```
+
+### Usage
+
+1. **Teachers:**
+   - Go to http://localhost:3000
+   - Click "Create Class"
+   - Enter class name and your name
+   - Share the 6-digit PIN with students
+
+2. **Students:**
+   - Go to http://localhost:3000
+   - Click "Join Class"
+   - Enter your name and the class PIN
+   - Start logging sleep!
+
+## API Endpoints
+
+### Authentication
+- `POST /api/auth/join` - Join class with PIN
+- `GET /api/auth/validate` - Validate session
+
+### Classes
+- `POST /api/classes` - Create new class
+- `GET /api/classes/:id` - Get class details
+- `GET /api/classes/:id/students` - Get class students
+
+### Sleep Logs
+- `POST /api/sleep-logs` - Log sleep hours
+- `GET /api/sleep-logs/student/:studentId` - Get student's sleep logs
+
+### Leaderboard
+- `GET /api/leaderboard/weekly/:classId` - Get weekly leaderboard
+- `GET /api/leaderboard/custom/:classId` - Get custom date range leaderboard
+- `GET /api/leaderboard/student-stats/:studentId` - Get student's weekly stats
+
+## Database Schema
+
+### Classes Table
+- id: Primary key
+- class_name: Name of the class
+- class_pin: Unique 6-digit PIN
+- teacher_name: Teacher's name
+- created_at: Creation timestamp
+
+### Students Table
+- id: Primary key
+- class_id: Foreign key to classes
+- name: Student's name
+- joined_at: Join timestamp
+
+### Sleep Logs Table
+- id: Primary key
+- student_id: Foreign key to students
+- log_date: Date of sleep entry
+- hours_slept: Number of hours slept
+- created_at: Creation timestamp
+
+## Deployment
+
+### Free Hosting Options
+
+**Frontend (Vercel):**
+1. Connect your GitHub repo to Vercel
+2. Set environment variable: `REACT_APP_API_URL=https://your-backend-url`
+3. Deploy!
+
+**Backend (Railway or Render):**
+1. Connect your GitHub repo to Railway/Render
+2. Set PORT environment variable
+3. Deploy!
+
+**Database (Supabase):**
+- For production, consider using Supabase's PostgreSQL instead of SQLite
+- Update backend to use Supabase connection string
+
+## Project Structure
+
+```
+sleep-leaderboard/
+├── frontend/
+│   ├── src/
+│   │   ├── components/       (Leaderboard, SleepEntry)
+│   │   ├── pages/            (JoinClass, StudentDashboard, AdminDashboard)
+│   │   ├── styles/           (CSS for components)
+│   │   ├── App.jsx
+│   │   └── index.js
+│   ├── public/
+│   │   └── index.html
+│   └── package.json
+│
+├── backend/
+│   ├── routes/
+│   │   ├── auth.js
+│   │   ├── classes.js
+│   │   ├── students.js
+│   │   ├── sleep-logs.js
+│   │   └── leaderboard.js
+│   ├── middleware/
+│   │   └── auth.js
+│   ├── db/
+│   │   └── schema.sql
+│   ├── server.js
+│   └── package.json
+│
+└── ReadMe (this file)
+```
+
+## Future Features
+
+- Streak tracking (consecutive days with 7+ hours)
+- Historical charts and trends
+- Email reminders for logging
+- Badges and achievements
+- Integration with wearable devices
+- Mobile app version
+- Dark mode
+
+## Troubleshooting
+
+**Port already in use:**
+- Backend: Change PORT in .env (default 5000)
+- Frontend: Change port with `PORT=3001 npm start`
+
+**Database errors:**
+- Delete `backend/sleep-leaderboard.db` to reset database
+- Run `npm start` again to recreate it
+
+**CORS errors:**
+- Check that `REACT_APP_API_URL` matches your backend URL
+- Ensure backend is running on correct port
+
+## Contributing
+
+Feel free to submit issues and enhancement requests!
+
+## License
+
+MIT License
+
+## Support
+
+For questions or issues, please open a GitHub issue.
+
+---
+
+Built with ❤️ to encourage healthy sleep habits! 😴
